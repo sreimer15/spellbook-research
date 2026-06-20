@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Should You Crack Marvel's Spider-Man Sealed? | SpellBook Finance Research</title>
+<style>
+  :root {
+    --bg: #0a0a12;
+    --bg2: #11111d;
+    --card: #16162400;
+    --panel: rgba(255,255,255,0.035);
+    --panel-2: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.09);
+    --ink: #ecebf5;
+    --ink-dim: #a3a1b8;
+    --ink-faint: #6f6d83;
+    --violet: #a78bfa;
+    --violet-deep: #7c4dff;
+    --red: #f0506a;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --blue: #5b8cff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1100px 620px at 78% -8%, rgba(124,77,255,0.20), transparent 60%),
+      radial-gradient(900px 560px at 8% 4%, rgba(91,140,255,0.14), transparent 58%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 42%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    padding: 40px 18px 64px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+
+  /* Header */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--violet);
+    background: rgba(124,77,255,0.12);
+    border: 1px solid rgba(124,77,255,0.30);
+    padding: 6px 13px; border-radius: 999px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 10px var(--violet); }
+  h1 {
+    font-size: clamp(30px, 5.4vw, 50px); line-height: 1.04; letter-spacing: -0.02em;
+    margin: 20px 0 14px; font-weight: 820;
+  }
+  h1 .accent { background: linear-gradient(92deg, #ff5e7e, #c084fc 55%, #5b8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .deck { font-size: clamp(16px, 2.3vw, 19px); color: var(--ink-dim); max-width: 640px; margin: 0; }
+  .meta-row { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; color: var(--ink-faint); }
+  .meta-row b { color: var(--ink-dim); font-weight: 600; }
+
+  /* Verdict banner */
+  .verdict {
+    margin: 30px 0 8px; border-radius: 18px; padding: 22px 24px;
+    background: linear-gradient(135deg, rgba(251,191,36,0.14), rgba(240,80,106,0.10));
+    border: 1px solid rgba(251,191,36,0.34);
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+  .verdict .badge {
+    flex: none; font-weight: 820; font-size: 13px; letter-spacing: 0.08em;
+    color: #1a1405; background: var(--amber); padding: 7px 12px; border-radius: 9px; text-transform: uppercase;
+  }
+  .verdict h2 { margin: 1px 0 5px; font-size: 19px; letter-spacing: -0.01em; }
+  .verdict p { margin: 0; color: var(--ink-dim); font-size: 15px; }
+
+  /* Section heading */
+  .sec-h { margin: 40px 0 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-faint); }
+
+  /* Strategy grid */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .scard { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; position: relative; overflow: hidden; }
+  .scard::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; }
+  .scard.h2::before { background: linear-gradient(90deg, var(--red), #ff8aa0); }
+  .scard.h3::before { background: linear-gradient(90deg, var(--amber), #ffd980); }
+  .scard .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+  .scard h3 { margin: 8px 0 14px; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 11px; border-radius: 8px; margin-bottom: 16px; }
+  .chip.wait { color: #1a1405; background: var(--amber); }
+  .chip.watch { color: #06251c; background: var(--green); }
+
+  .stat { display: flex; align-items: baseline; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--line); }
+  .stat:first-of-type { border-top: none; }
+  .stat .k { font-size: 13.5px; color: var(--ink-dim); }
+  .stat .v { font-size: 17px; font-weight: 760; font-variant-numeric: tabular-nums; }
+  .v.neg { color: var(--red); }
+  .v.pos { color: var(--green); }
+
+  .bar { margin: 14px 0 4px; }
+  .bar .lab { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-faint); margin-bottom: 6px; }
+  .bar .track { height: 10px; border-radius: 6px; background: rgba(240,80,106,0.18); overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--green), #6ee7b7); }
+
+  .note { margin: 14px 0 0; font-size: 13.5px; color: var(--ink-dim); }
+
+  /* Insight */
+  .insight { margin-top: 16px; background: linear-gradient(135deg, rgba(124,77,255,0.12), rgba(91,140,255,0.06)); border: 1px solid rgba(124,77,255,0.26); border-radius: 18px; padding: 24px; }
+  .insight h3 { margin: 0 0 10px; font-size: 20px; letter-spacing: -0.01em; }
+  .insight p { margin: 0; color: var(--ink-dim); font-size: 15.5px; }
+  .insight strong { color: var(--ink); font-weight: 700; }
+
+  /* Gates table */
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 8px 6px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 14px 16px; font-size: 14px; }
+  thead th { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; border-bottom: 1px solid var(--line); }
+  tbody tr + tr td { border-top: 1px solid var(--line); }
+  td .prod { font-weight: 680; }
+  td .sub { color: var(--ink-faint); font-size: 12.5px; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 740; text-align: right; color: var(--ink); }
+  .gate-foot { margin: 12px 4px 0; font-size: 13px; color: var(--ink-faint); }
+
+  .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .mini { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .mini .mk { font-size: 12px; color: var(--ink-faint); }
+  .mini .mv { font-size: 22px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .mini .ms { font-size: 12px; color: var(--ink-dim); margin-top: 2px; }
+
+  /* Timeline */
+  .timeline { position: relative; margin-top: 6px; padding-left: 6px; }
+  .tl { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .tl:first-child { border-top: none; }
+  .tl .date { font-weight: 760; font-size: 14px; color: var(--violet); font-variant-numeric: tabular-nums; }
+  .tl .what { font-size: 14.5px; }
+  .tl .what .t { font-weight: 640; }
+  .tl .what .d { color: var(--ink-faint); font-size: 13px; margin-top: 2px; }
+
+  /* Method + footer */
+  .method { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+  .method h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-dim); }
+  .method p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-faint); }
+  .method p:last-child { margin-bottom: 0; }
+
+  footer { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand .mark { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, var(--violet-deep), #5b8cff); display: grid; place-items: center; font-weight: 900; color: white; font-size: 18px; }
+  .brand .bt { font-weight: 760; font-size: 15px; }
+  .brand .bs { font-size: 12.5px; color: var(--ink-faint); }
+  .disclaim { font-size: 12px; color: var(--ink-faint); max-width: 430px; }
+
+  @media (max-width: 660px) {
+    .grid { grid-template-columns: 1fr; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .tl { grid-template-columns: 96px 1fr; }
+    .verdict { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="eyebrow"><span class="dot"></span> SpellBook Finance &middot; Research Drop</span>
+
+  <h1>Should you crack <span class="accent">Marvel's Spider&#8209;Man</span> sealed at release?</h1>
+  <p class="deck">We backtested two finance plays on Marvel's Spider-Man (MSH) Play and Collector Boosters: crack and quick-sell singles, or buy the post-release dip. Here is what the history actually says.</p>
+
+  <div class="meta-row">
+    <span><b>Set:</b> Marvel's Spider-Man (MSH)</span>
+    <span><b>Release:</b> June 26, 2026</span>
+    <span><b>Updated:</b> June 20, 2026</span>
+  </div>
+
+  <div class="verdict">
+    <span class="badge">Verdict</span>
+    <div>
+      <h2>Not from prerelease prices. Wait for the live release window.</h2>
+      <p>Neither strategy clears its costs on the historical record. The opening move is to watch, not to deploy capital. Re-check against real MSH prices when the set is live.</p>
+    </div>
+  </div>
+
+  <div class="sec-h">The two strategies, scored on history</div>
+  <div class="grid">
+
+    <div class="scard h2">
+      <div class="tag">Strategy 1 &middot; H2</div>
+      <h3>Crack boxes on day one, quick-sell the singles</h3>
+      <span class="chip wait">Wait for live prices</span>
+
+      <div class="bar">
+        <div class="lab"><span>Boxes that beat fees</span><span>25%</span></div>
+        <div class="track"><div class="fill" style="width:25%"></div></div>
+      </div>
+
+      <div class="stat"><span class="k">Historical win rate (after 15% fees)</span><span class="v neg">8 of 32</span></div>
+      <div class="stat"><span class="k">Median profit per box</span><span class="v neg">&#8722;$21.49</span></div>
+      <div class="stat"><span class="k">Collector broad-window wins</span><span class="v neg">0</span></div>
+
+      <p class="note">Across 32 historical Play and Collector release windows, only a quarter beat fees, and the median box lost money. Collector never produced a repeatable release-week win.</p>
+    </div>
+
+    <div class="scard h3">
+      <div class="tag">Strategy 2 &middot; H3</div>
+      <h3>Buy chase singles in the post-release dip, sell on recovery</h3>
+      <span class="chip watch">Watchlist only</span>
+
+      <div class="bar">
+        <div class="lab"><span>Dip buys that recovered past fees</span><span>24.8%</span></div>
+        <div class="track"><div class="fill" style="width:24.8%"></div></div>
+      </div>
+
+      <div class="stat"><span class="k">Recovery win rate (completed cycles)</span><span class="v neg">76 of 307</span></div>
+      <div class="stat"><span class="k">Median net return (after fees)</span><span class="v neg">&#8722;24.3%</span></div>
+      <div class="stat"><span class="k">Median trough drop from release</span><span class="v">&#8722;41.8%</span></div>
+
+      <p class="note">Prices do crater 40% or more after release, but buying that dip rarely recovered enough to beat fees. Deeper dips, 50% and 60% plus, did not isolate a better edge.</p>
+    </div>
+
+  </div>
+
+  <div class="insight">
+    <h3>Why prerelease EV oversells it</h3>
+    <p>Prerelease EV values every card at preorder prices, which are the highest they will ever be. The real question is whether your <strong>net singles proceeds beat both the box cost and what the sealed box itself resells for</strong>, after fees, timing risk, price compression, and liquidity. On the historical data, usually they do not. That gap is the whole game.</p>
+  </div>
+
+  <div class="sec-h">What MSH has to hit to be worth opening</div>
+  <div class="panel">
+    <table>
+      <thead>
+        <tr><th>Product</th><th>Decision</th><th class="num">Required live EV (15% fees)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="prod">Collector Booster box</div><div class="sub">High variance, premium-driven</div></td>
+          <td><span class="chip wait" style="margin:0">Wait</span></td>
+          <td class="num">&ge; $587</td>
+        </tr>
+        <tr>
+          <td><div class="prod">Play Booster box</div><div class="sub">Volume product</div></td>
+          <td><span class="chip wait" style="margin:0">Wait</span></td>
+          <td class="num">&ge; $167</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="gate-foot">These are go/no-go thresholds for the live window of June 26 to July 10, not predictions. If live sellable EV clears the bar after fees, the open is on the table. If it does not, it is a pass.</p>
+
+  <div class="sec-h">If you are watching the singles dip (H3)</div>
+  <div class="mini-grid">
+    <div class="mini"><div class="mk">Top-20 base buy target</div><div class="mv">$80.41</div><div class="ms">median chase single</div></div>
+    <div class="mini"><div class="mk">Deep-dip buy target</div><div class="mv">$55.46</div><div class="ms">supply-flood low</div></div>
+    <div class="mini"><div class="mk">Break-even resale</div><div class="mv">$94.59</div><div class="ms">at 15% fees</div></div>
+  </div>
+
+  <div class="sec-h">The checkpoints to actually watch</div>
+  <div class="timeline">
+    <div class="tl"><div class="date">Jun 26</div><div class="what"><div class="t">MSH release, H2 window opens</div><div class="d">Start daily release-week price capture</div></div></div>
+    <div class="tl"><div class="date">Jul 10</div><div class="what"><div class="t">H2 closeout</div><div class="d">Final crack-and-flip call on real prices</div></div></div>
+    <div class="tl"><div class="date">Jul 24</div><div class="what"><div class="t">H3 trough window opens</div><div class="d">Supply flood, watch for the dip entry</div></div></div>
+    <div class="tl"><div class="date">Sep 4</div><div class="what"><div class="t">H3 trough closeout</div><div class="d">Confirm the low and rank candidates</div></div></div>
+    <div class="tl"><div class="date">Dec 23 &rarr; Jun 2027</div><div class="what"><div class="t">H3 recovery validation</div><div class="d">Did the dip buys actually recover</div></div></div>
+  </div>
+
+  <div class="method">
+    <h3>How this was tested</h3>
+    <p>Statistical backtest over 32 historical Play and Collector release windows and 307 completed analog dip-to-recovery cycles, plus sensitivity and outcome simulation. This is evidence, not a black box.</p>
+    <p>A leakage-aware machine-learning audit was run as a check. It rejected ML as decision evidence at current sample sizes, so the call rests on the backtest and simulation, not a model.</p>
+  </div>
+
+  <footer>
+    <div class="brand">
+      <div class="mark">S</div>
+      <div>
+        <div class="bt">SpellBook Finance</div>
+        <div class="bs">EV rankings &middot; real sales data &middot; buyout alerts &middot; spellbook-finance.com</div>
+      </div>
+    </div>
+    <div class="disclaim">Research, not financial advice. Sealed MTG is an investment with real downside; size positions accordingly and verify against live prices before committing capital.</div>
+  </footer>
+
+</div>
+</body>
+</html>
